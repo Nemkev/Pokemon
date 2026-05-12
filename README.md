@@ -32,6 +32,8 @@ Prerequisites:
 
 - Docker and Docker Compose
 
+The root `.env` file contains the Docker-facing ports and URLs. The repository also includes `.env.example` files for the root, backend, and frontend so the configuration is easy to understand and adjust.
+
 Start the application:
 
 ```bash
@@ -42,6 +44,7 @@ Open:
 
 - Frontend: http://localhost:5173
 - Backend API: http://localhost:3000
+- MongoDB: mongodb://localhost:27018
 
 ## API
 
@@ -54,6 +57,8 @@ GET    /lists/:id/download
 ```
 
 ## Local Development Without Docker
+
+For non-Docker local development, the backend reads values from `backend/.env` and the frontend reads values from `frontend/.env`.
 
 Start MongoDB locally, then run:
 
@@ -71,4 +76,4 @@ npm install
 npm run dev
 ```
 
-The backend reads `MONGODB_URI` and defaults to `mongodb://localhost:27017/pokemon_collections`.
+The backend reads `MONGODB_URI` from `backend/.env`. By default, it points to `mongodb://localhost:27018/pokemon_collections` to stay aligned with the Docker setup in this project.
